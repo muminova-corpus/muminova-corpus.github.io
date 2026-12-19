@@ -1,0 +1,365 @@
+<!doctype html><html lang="uz-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="author" content="Mo'minova Muhayyo">
+<title>Reklama sintaksisi · Qiyosiy korpus 0.2</title>
+<style>
+:root{--green:#076555;--deep:#113c39;--ink:#183836;--muted:#526663;--paper:#f5f6f1;--line:#cedbd6;--terra:#92461b;--pale:#edf5f1;--cream:#fdf3e0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif;background:var(--paper)}
+main,.wrap{width:min(1144px,93%);margin:auto}
+header{background:var(--deep);color:white;border-top:4px solid #e4b672}
+.wrap{padding:18px 0 22px}
+nav,.row,.inline,.pills,.meta,.title,.ref,.end,.bar,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+nav,.row,.meta,.title,.ref,.end{justify-content:space-between}
+header .inline{gap:18px}
+header button{border:0;background:transparent;padding:3px 0;color:white;font-weight:500;min-height:28px}
+header button:hover{background:none;text-decoration:underline;text-underline-offset:5px}
+.cap,.eyebrow{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--green)}
+.cap{color:#f3cb8d}
+h1,h2,blockquote{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.2}
+h1{font-size:clamp(26px,2.95vw,40px);margin:11px 0 8px;letter-spacing:-.65px}
+h2{font-size:24px}h3{font-size:16px;margin:0 0 6px}
+header p{margin:0;color:#d7e8df;font-size:14px}
+.tabs{gap:9px;border-bottom:1px solid var(--line);padding:11px 0; margin:0 0 16px}
+button,input,select,textarea{font:inherit;box-sizing:border-box;border:1px solid #acbfb8;border-radius:8px;max-width:100%;padding:9px 12px;min-height:40px;color:var(--ink);background:white}
+button,select,summary{cursor:pointer}
+button{font-size:14px;font-weight:600;line-height:1.3}button:hover,select:hover{background:#e5f1eb;border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #cb8128;outline-offset:3px}
+.primary,.tabs [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:var(--deep)}
+.tabs button{border-radius:7px;background:transparent;border-color:transparent}
+.tabs button:hover{background:#deeae2;color:var(--green)}
+.tabs .add{margin-left:auto;border-color:#9db6ad;background:white;color:var(--green)}
+.tabs [aria-pressed=true]{color:white;background:var(--green)}
+#saveToggle{border:1px solid #8cb2a9;padding:7px 12px}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1.15fr 1.1fr;gap:12px}
+label{color:var(--muted);font-size:13px;font-weight:600;display:block;min-width:0}
+label input,label select,label textarea{width:100%;font-size:15px;font-weight:400;display:block;margin-top:4px}
+textarea{resize:vertical}
+#moreFilters{margin:10px 0}
+summary{font-size:14px;color:var(--green);font-weight:600}
+details[open]>summary{margin-bottom:10px}
+.bar{margin:12px 0 9px;gap:7px}
+.bar button{border-radius:18px;font-size:13px;min-height:33px;padding:6px 11px;background:transparent;color:var(--green);border-color:#b7cbc1}
+.bar button[aria-pressed=true],.bar button:hover{background:var(--deep);color:white;border-color:var(--deep)}
+#resultLine{margin:12px 0}
+#status{font-size:14px;font-weight:600}
+#chips{font-size:13px;color:var(--green)}
+.small,.meta,.ref,.subtle,footer{font-size:13px;color:var(--muted)}
+.smallBtn{min-height:33px;font-size:13px;padding:6px 10px}
+section.box,.box{border-radius:12px;border:1px solid var(--line);background:white;padding:20px;margin-bottom:16px}
+article.match{border:1px solid var(--line);border-radius:12px;background:white;margin-bottom:16px;overflow:hidden;break-inside:avoid}
+.title{padding:14px 20px;background:#fff}
+.title h2{margin-top:5px}
+.title .subtle{max-width:55%;text-align:right}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.cols.solo{grid-template-columns:minmax(0,1fr)}
+.side{padding:17px 20px;min-width:0;overflow-wrap:anywhere}
+.side+.side{border-left:1px solid var(--line)}
+.meta{font-size:12px}.meta strong{font-size:14px;color:var(--ink)}
+.lang{display:inline-block;padding:3px 8px;color:var(--green);background:#ddf1e9;border-radius:5px;font-weight:700;font-size:12px}
+.en .lang{color:#86431b;background:#f8e8da}
+blockquote{font-size:23px;margin:14px 0;line-height:1.4;overflow-wrap:anywhere}
+mark{color:inherit;background:#d7f1e7;border-bottom:2px solid #65ab91;border-radius:2px}
+.en mark{background:#faead8;border-bottom-color:#d59565}
+.pills{gap:6px}
+.pills span{font-size:13px;font-weight:600;background:#eef3f0;border-radius:5px;padding:4px 8px}
+dl{display:grid;grid-template-columns:minmax(100px,32%) minmax(0,1fr);margin:12px 0;gap:5px 12px;font-size:14px}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+.side p{font-size:14px;margin:10px 0}.ref{gap:8px;font-size:12px;margin-top:13px}a{color:var(--green);text-underline-offset:3px}
+.observe{background:#edf4ef;padding:14px 20px;font-size:14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.observe b{color:var(--green);margin-right:7px}
+#empty{padding:25px 0;text-align:center}
+#notice,.caution{background:var(--cream);padding:12px 16px;border-radius:8px;font-size:14px;color:#614728;margin:10px 0 16px}
+#saveBox p,#guide p,#editor p{margin:8px 0 12px}
+.guideItems,.split,.charts,.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.guideItems{font-size:14px;margin-top:20px}
+#guide,#saveBox{margin-top:16px}#editor{scroll-margin-top:12px}
+#stats .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.totals div{background:var(--pale);padding:13px 17px;border:1px solid var(--line);border-radius:10px}
+.totals b{display:block;font:30px Georgia,serif}
+.totals span{font-size:13px;color:var(--muted)}
+.charts{gap:16px}.chart{min-width:0}
+.chart h3{margin-bottom:13px}.statsRow{display:grid;grid-template-columns:40% 1fr;gap:10px;align-items:center;font-size:14px;padding:9px 0;border-top:1px solid #e1e9e3;overflow-wrap:anywhere}
+.track{height:8px;border-radius:5px;background:#eaf0ed;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:4px}.eng .fill{background:#b35f28}
+.statLine{display:grid;grid-template-columns:23px minmax(30px,1fr) 84px;gap:5px;align-items:center;font-size:12px;margin:2px 0}
+.statLine b{color:var(--green)}.eng b{color:var(--terra)}.statLine span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+form fieldset{margin:10px 0 16px;padding:15px 17px 17px;border:1px solid var(--line);border-radius:9px;min-width:0}
+legend{font-weight:bold;color:var(--green);padding:0 7px}
+form details{margin-top:12px}
+form .wide{grid-column:1/-1}
+form .end{margin-top:14px}form .help{font-size:13px;color:var(--muted)}
+#error{font-size:15px;color:#8f3319;font-weight:600}
+button.danger{color:#942c16}
+footer{padding:13px 0 26px}
+[hidden]{display:none!important}
+@media(max-width:900px){.filters{grid-template-columns:1fr 1fr}.charts,.guideItems{grid-template-columns:1fr}.cols{display:block}.side+.side{border-left:0;border-top:1px dashed var(--line)}.title .subtle{text-align:left;max-width:none}}
+@media(max-width:620px){.wrap{padding:12px 0 16px}.cap{font-size:11px}.tabs{gap:5px}.tabs button{font-size:13px;padding:7px 8px}.tabs .add{margin-left:0}#stats .totals{grid-template-columns:repeat(2,1fr)}.filters{gap:9px}.twocol,.split{grid-template-columns:minmax(0,1fr);gap:10px}.filters label:first-child,.filters label:last-child{grid-column:1/-1}.filters label select{padding-left:7px}.side,.title,.observe,section.box,.box{padding:13px}.side blockquote{font-size:21px}.title h2{font-size:21px}.chart .statsRow{grid-template-columns:100%;gap:4px}form fieldset{padding:10px}header .inline{gap:12px}.subtle{font-size:12px}.bar{gap:5px}.bar button{padding:6px 9px}dl{grid-template-columns:105px minmax(0,1fr)}.tabs .add{margin-left:auto}}
+@media print{body,header,.wrap{color:black;background:white}.wrap{padding:8px 0}header p{color:#444}main,.wrap{width:100%}nav,.tabs,#query,#saveBox,#notice,#guide,footer,#editor,button,.bar{display:none!important}.charts,.cols{display:grid}.side{padding:12px}h1{font-size:24px}h2{font-size:19px}.chart,.match{break-inside:avoid}blockquote{font-size:18px}.ref,.meta,dl,.side p{font-size:11px}.fill,mark{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+#passport{margin-top:16px}
+#passport dl{grid-template-columns:minmax(130px,22%) 1fr;margin:16px 0 0;gap:0}
+#passport dl>*{border-top:1px solid var(--line);padding:9px 0}
+#passport dd{font-weight:400}
+.byline{display:flex;justify-content:space-between;gap:6px 22px;align-items:baseline;flex-wrap:wrap}
+.byline strong{color:#fff;font-weight:600}
+#passportToggle{margin-right:6px}
+@media(max-width:620px){#passport dl{display:block}#passport dt{padding:8px 0 2px}#passport dd{border:none;padding:0 0 7px}.byline{display:block}.byline p:first-child{margin-bottom:5px}}
+@media print{.byline strong{color:#111}#passport:not([hidden])~*{display:none!important}#passport{break-inside:avoid}}
+</style></head><body id="top">
+<header><div class="wrap"><nav><span class="cap">Reklama sintaksisi &nbsp; / &nbsp; Sinov korpusi 0.2</span><div class="inline"><button id="passportToggle" aria-expanded="false" aria-controls="passport">Ilmiy pasport</button><button id="guideToggle" aria-expanded="false" aria-controls="guide">Qo‘llanma</button><button id="saveToggle" aria-expanded="false" aria-controls="saveBox">Nusxani saqlash ↓</button></div></nav>
+<h1>O‘zbek va ingliz reklama matnlarining qiyosiy sintaktik korpusi</h1>
+<div class="byline"><p>Korpus muallifi &nbsp;<strong id="bylineAuthor">Mo'minova Muhayyo</strong></p><p id="overview"></p></div></div></header>
+<main>
+<section class="box" id="passport" hidden>
+<div class="row"><h2>Korpusning ilmiy pasporti</h2><div class="inline"><button id="printPassport" class="smallBtn">Chop etish</button><button class="smallBtn" data-close="passport">Yopish</button></div></div>
+<dl>
+<dt>Muallif</dt><dd><strong id="passportAuthor">Mo'minova Muhayyo</strong></dd>
+<dt>Korpus nomi</dt><dd>O‘zbek va ingliz reklama matnlarining qiyosiy sintaktik korpusi</dd>
+<dt>Korpus turi</dt><dd>Ikki tilli, qiyosiy, sintaktik belgilashga asoslangan maxsus korpus</dd>
+<dt>Tillar</dt><dd>O‘zbek va ingliz tillari</dd>
+<dt>Asosiy material</dt><dd>Reklama matnlari</dd>
+<dt>Qiyosiy material</dt><dd>Axborot matnlari, yo‘riqnomalar va aksiya qoidalari</dd>
+<dt>Tahlil birliklari</dt><dd>So‘z birikmasi, gap va sintaktik segment. Gaplararo aloqalar matn doirasida tahlil qilinadi.</dd>
+<dt>Tahlil sathlari</dt><dd>Mikrosintaktik va makrosintaktik</dd>
+<dt>Joriy hajm</dt><dd id="passportCounts"></dd>
+<dt>Taklif etilgan davr</dt><dd>2020–2026-yillar</dd>
+<dt>Rejalashtirilgan hajm</dt><dd>1 500 ta matn, jumladan, 1 000 ta reklama va 500 ta qiyosiy matn</dd>
+</dl>
+</section>
+<noscript>Qidiruv va tahlil uchun faylni yuklab olib, JavaScript yoqilgan brauzerda oching.</noscript>
+<section id="guide" class="box" hidden><div class="row"><h2>Korpus bilan ishlash</h2><button class="smallBtn" data-close="guide">Yopish</button></div>
+<div class="guideItems">
+<div><h3>1. Ikki tilni qiyoslash</h3><p>«To‘ldiruvchidan egaga» tugmasini bosing. C3 da xaridor nimani olishi, C4 da unga nima qaytishi aytiladi. Yashil va och jigarrang fon tahlilga olingan bo‘laklarni ajratadi. «Tozalash» barcha misollarni qaytaradi.</p></div>
+<div><h3>2. Kerakli parchani topish</h3><p>Asl matndan so‘z yoki parcha kodini kiriting. Qidiruv harflar registri va apostrof shaklini farqlamaydi. Til, sintaktik vazifa va boshqa mezonlarni birga tanlash mumkin. Bir tildagi natija yonida «Juftlikni ochish» tugmasi ko‘rinadi.</p></div>
+<div><h3>3. Belgilash mezonlari</h3><p>«Sintaktik vazifa» rangli bo‘lakka tegishli. «Ega» tahlil qilinayotgan gap yoki qismning grammatik egasini, «Adresat» murojaat kimga qaratilganini ko‘rsatadi. Buyruqdagi qavsli <i>siz</i> va <i>you</i> talqinga tegishli. Ular asl matnga qo‘shilmagan.</p></div>
+<div><h3>4. Tanlanma va manbalar</h3><p>C, B, F va U bir manbaning ikki tildagi nusxalaridan olingan. Tarjima yo‘nalishi belgilanmagan. M juftliklari mustaqil e’lonlarni vazifasiga ko‘ra qiyoslaydi. F guruhida yo‘riqnoma, B4 da reklama ichidagi shartlar berilgan. U2 va U3 bitta gapning ikki qismidir.</p></div>
+<div><h3>5. Hisob birligi</h3><p>Har bir kod bitta tahlil parchasiga tegishli. Parcha gap, band yoki ularning bir qismi bo‘lishi mumkin. Bir sahifadan bir nechta parcha olinadi. Imlo saqlandi, ortiqcha bo‘shliqlar birxillashtirildi, ro‘yxat belgilari va C3 dagi foiz miqdori olinmadi. Sana manbada to‘liq bo‘lsagina kiritiladi.</p></div>
+<div><h3>6. Yangi materialni saqlash</h3><p>«Misol qo‘shish» orqali bitta tilni yoki juftlikni tanlang. Yangi yozuvni tekshirgach, «HTML nusxani yuklash» tugmasini bosing. Keyingi safar eng so‘nggi yuklangan faylni oching. Ushbu nusxa manbalar va barcha belgilashlarni saqlaydi. Ma’lumotlar internetga yuborilmaydi.</p></div>
+</div></section>
+<section id="saveBox" class="box" hidden><div class="row"><h2>Korpus nusxasi</h2><button class="smallBtn" data-close="saveBox">Yopish</button></div>
+<p>Davom ettirish uchun barcha yozuvlarni o‘z ichiga olgan yangi HTML faylini yuklang. Eski fayl o‘zgarishsiz qoladi.</p>
+<div class="inline"><button class="primary" data-download>HTML nusxani yuklash ↓</button><button id="json">Barcha ma’lumotlar · JSON ↓</button><button id="csv">Tanlangan parchalar · CSV ↓</button><button id="print">Chop etish</button></div><p class="subtle" id="saveHint"></p></section>
+<div class="tabs"><button data-page="browse" aria-pressed="true">Qiyoslash</button><button data-page="stats" aria-pressed="false">Statistika</button><button class="add" data-page="editor" aria-pressed="false">+ Misol qo‘shish</button></div>
+<div id="notice" hidden><div class="row"><span id="msg" role="status"></span><button class="primary" data-download>HTML nusxani yuklash ↓</button></div></div>
+<div id="analysis">
+<form id="query"><div class="filters">
+<label>So‘z, birikma yoki kod<input id="q" type="search" placeholder="keshbek, buy, C3…" autocomplete="off"></label>
+<label>Til<select id="lang"><option value="">Ikkala til</option><option value="uz">O‘zbekcha</option><option value="en">Inglizcha</option></select></label>
+<label>Sintaktik vazifa<select id="role"></select></label>
+<label>Grammatik shakl<select id="form"></select></label>
+</div><details id="moreFilters"><summary>Qo‘shimcha mezonlar</summary><div class="filters" id="extraFilters"></div></details></form>
+<div class="bar" id="fast"><span class="small">Tayyor qiyos</span>
+<button data-code="C3 C4">To‘ldiruvchidan egaga</button>
+<button data-code="B3 B4">Da’vat va maqsad</button><button data-code="C2 C3 F1 F2">Buyruqdan keyin nima keladi?</button><button data-code="M1 M2">Bank va mijoz</button><button data-code="U1 U2 U3">Shart va da’vat</button></div>
+<div class="row" id="resultLine"><div><div id="status" role="status" aria-live="polite"></div><div id="chips"></div></div><div class="inline"><button id="clear" class="smallBtn">Tozalash</button><button id="fastCSV" class="smallBtn">CSV saqlash ↓</button></div></div>
+<div id="empty" hidden class="box">Bu mezonlarga mos parcha topilmadi. «Tozalash»ni bosing yoki boshqa so‘z kiriting.</div>
+<div id="browse"></div><div id="stats" hidden></div></div>
+<section class="box" id="editor" hidden>
+<div class="row"><h2 id="editTitle">Yangi misol</h2><button data-page="browse" id="cancel" class="smallBtn">Orqaga</button></div>
+<p>Asl matn va manbani kiriting. Yulduzchali maydonlar majburiy. Belgilashni keyin ham davom ettirish mumkin.</p>
+<form id="entry">
+<div class="twocol"><label>Yozuv turi *<select id="mode"><option value="uz">O‘zbekcha misol</option><option value="en">Inglizcha misol</option><option value="both">O‘zbekcha va inglizcha juftlik</option></select></label>
+<label>Guruh yoki taklif nomi *<input id="collection" required maxlength="160" placeholder="Masalan, UZCARD"></label>
+<label>Matndagi o‘rni<input id="place" placeholder="Sarlavha, 1-gap, izoh…"></label>
+<label id="pairKind">Qiyos asosi<select id="kind"><option>Ikki til varianti</option><option>Mustaqil takliflar</option></select></label></div>
+<div id="inputs"></div>
+<label id="compare">Juftlik haqida xulosa<textarea id="comment" rows="2"></textarea></label>
+<p id="error" role="alert"></p>
+<div class="end"><button id="submitEntry" class="primary">Korpusga qo‘shish</button><button type="button" id="remove" class="danger" hidden>Yozuvni olib tashlash</button></div>
+<p class="help">Qo‘shganingizdan keyin yangi HTML nusxasini yuklab oling. Bu oynadagi o‘zgarishlar avvalgi faylga avtomatik yozilmaydi.</p>
+</form></section>
+<footer class="row"><span>Ilmiy ish uchun sinov nusxasi · 0.2 &nbsp; / &nbsp; O‘zbekcha va inglizcha materiallar</span><a href="#top">Yuqoriga ↑</a></footer>
+</main>
+<script type="application/json" id="seed">{"title":"O‘zbek va ingliz reklama matnlarining qiyosiy sintaktik korpusi","version":"0.2","rows":[{"publisher":"Click va Texnomart","lang":"uz","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/uz/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C1","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 1-band","ref":"3.3-§, 3.9-jadval","note":"Ko‘rsatilgan amal ikkala tilda ham xarid qilish. Tovar nomi o‘zbekcha bandda kesimdan oldin, inglizchasida fe’ldan keyin kelgan.","id":"C1-UZ","source":"CU","original":"Texnomart do'konlarida tovarlarni xarid qiling","form":"Buyruq","meaning":"Harakat","focus":"tovarlarni","role":"Vositasiz to‘ldiruvchi","verb":"xarid qiling","subject":"Yashirin (siz)","span":"Ro‘yxat bandi","analysis":"Xarid predmetini bildirgan ot tushum kelishigi qo‘shimchasini olgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"en","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/en/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C1","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 1-band","ref":"3.3-§, 3.9-jadval","note":"Ko‘rsatilgan amal ikkala tilda ham xarid qilish. Tovar nomi o‘zbekcha bandda kesimdan oldin, inglizchasida fe’ldan keyin kelgan.","id":"C1-EN","source":"CE","original":"Buy goods in Texnomart stores","form":"Buyruq","meaning":"Harakat","focus":"goods","role":"Vositasiz to‘ldiruvchi","verb":"Buy","subject":"Ifodalanmagan (you)","span":"Ro‘yxat bandi","analysis":"Ot fe’lga predlogsiz bog‘langan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"uz","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/uz/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C2","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 2-band","ref":"3.3-§, 3.9–3.10-jadvallar","note":"Xariddan keyin to‘lov usuli ko‘rsatilgan. Har ikki birikma to‘lov vositasini bildiradi. Bu juftlik obyekt bilan fe’l tartibini hisoblashga kirmaydi.","id":"C2-UZ","source":"CU","original":"Click orqali to'lang","form":"Buyruq","meaning":"Harakat","focus":"Click orqali","role":"Vosita holi","verb":"to'lang","subject":"Yashirin (siz)","span":"Ro‘yxat bandi","analysis":"Click nomidan keyin orqali ko‘makchisi kelgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"en","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/en/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C2","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 2-band","ref":"3.3-§, 3.9–3.10-jadvallar","note":"Xariddan keyin to‘lov usuli ko‘rsatilgan. Har ikki birikma to‘lov vositasini bildiradi. Bu juftlik obyekt bilan fe’l tartibini hisoblashga kirmaydi.","id":"C2-EN","source":"CE","original":"Pay via Click","form":"Buyruq","meaning":"Harakat","focus":"via Click","role":"Vosita holi","verb":"Pay","subject":"Ifodalanmagan (you)","span":"Ro‘yxat bandi","analysis":"Vosita via predlogi bilan ifodalangan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"uz","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/uz/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C3","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 3-band","ref":"3.3-§, 3.9-jadval va 6–7-betlar","note":"Dastlabki ikki bandda xaridor nima qilishi aytiladi. Uchinchi bandda xaridor oladigan mablag‘ nomlanadi. Har uchala bandda ham buyruq shakli saqlangan.","id":"C3-UZ","source":"CU","original":"Click'dagi elektron hamyoningizga oshirilgan keshbek oling","form":"Buyruq","meaning":"Manfaat","focus":"oshirilgan keshbek","role":"Vositasiz to‘ldiruvchi","verb":"oling","subject":"Yashirin (siz)","span":"Ro‘yxat bandidan parcha","analysis":"Kesimdagi -ing murojaat qilingan shaxsni bildiradi. Oshirilgan keshbek birikmasi belgisiz vositasiz to‘ldiruvchi vazifasida kelgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"en","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/en/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C3","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdagi 3-band","ref":"3.3-§, 3.9-jadval va 6–7-betlar","note":"Dastlabki ikki bandda xaridor nima qilishi aytiladi. Uchinchi bandda xaridor oladigan mablag‘ nomlanadi. Har uchala bandda ham buyruq shakli saqlangan.","id":"C3-EN","source":"CE","original":"Get increased cashback to your Click e-wallet","form":"Buyruq","meaning":"Manfaat","focus":"increased cashback","role":"Vositasiz to‘ldiruvchi","verb":"Get","subject":"Ifodalanmagan (you)","span":"Ro‘yxat bandidan parcha","analysis":"Get buyruq shaklida kelgan. Murojaat qilingan shaxs alohida olmosh bilan ifodalanmagan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Parallelizm"},{"publisher":"Click va Texnomart","lang":"uz","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/uz/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C4","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdan keyingi izoh","ref":"3.3-§, 3.10-jadval va 6–7-betlar","note":"C3 bilan qiyoslang. Har ikki matnda keshbekni bildirgan ot to‘ldiruvchidan egaga o‘tgan. O‘zbekcha kesim aniq nisbatda, inglizcha kesim majhul nisbatda kelgan.","id":"C4-UZ","source":"CU","original":"va keshbek sizga elektron shaklda qaytadi.","form":"Darak","meaning":"Manfaat","focus":"keshbek","role":"Ega","verb":"qaytadi","subject":"keshbek","span":"Gapning ikkinchi qismi","analysis":"Mablag‘ni bildirgan ot o‘timsiz fe’lning egasi bo‘lib kelgan. Oluvchi sizga shaklida ko‘rsatilgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Teng bog‘lanish"},{"publisher":"Click va Texnomart","lang":"en","genre":"Reklama","date":"2025-06-20","url":"https://click.uz/en/news/173/akciya-ot-click-i-texnomart-poluchaite-keshbek-za-pokupki","accessed":"2026-12-19","pid":"C4","group":"Click va Texnomart","type":"Ikki til varianti","position":"Ro‘yxatdan keyingi izoh","ref":"3.3-§, 3.10-jadval va 6–7-betlar","note":"C3 bilan qiyoslang. Har ikki matnda keshbekni bildirgan ot to‘ldiruvchidan egaga o‘tgan. O‘zbekcha kesim aniq nisbatda, inglizcha kesim majhul nisbatda kelgan.","id":"C4-EN","source":"CE","original":"and the cashback will be returned to you electronically.","form":"Darak","meaning":"Manfaat","focus":"the cashback","role":"Ega","verb":"will be returned","subject":"the cashback","span":"Gapning ikkinchi qismi","analysis":"Majhul nisbatli kesimning egasi mablag‘ni bildiradi. Oluvchi to you orqali ifodalangan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Aksiya e’loni","base":true,"tags":"Teng bog‘lanish"},{"publisher":"Beeline Uzbekistan","lang":"uz","genre":"Reklama","date":"","url":"https://beeline.uz/uz/events/actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B1","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 1-gap","ref":"3.3-§, 3.9-jadval","note":"Har ikki gapda xarid predmeti nomlangan. Vositasiz to‘ldiruvchining fe’lga nisbatan o‘rnini qiyoslash mumkin.","id":"B1-UZ","source":"BU","original":"Yangi smartfon sotib oling!","form":"Buyruq","meaning":"Harakat","focus":"Yangi smartfon","role":"Vositasiz to‘ldiruvchi","verb":"sotib oling","subject":"Yashirin (siz)","span":"Gap","analysis":"Sifat va otdan tuzilgan birikma kesimdan oldin kelgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"en","genre":"Reklama","date":"","url":"https://beeline.uz/en/events/archived-actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B1","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 1-gap","ref":"3.3-§, 3.9-jadval","note":"Har ikki gapda xarid predmeti nomlangan. Vositasiz to‘ldiruvchining fe’lga nisbatan o‘rnini qiyoslash mumkin.","id":"B1-EN","source":"BE","original":"Buy a new smartphone!","form":"Buyruq","meaning":"Harakat","focus":"a new smartphone","role":"Vositasiz to‘ldiruvchi","verb":"Buy","subject":"Ifodalanmagan (you)","span":"Gap","analysis":"Artikl, sifat va otdan tuzilgan birikma fe’ldan keyin kelgan.","address":"Xaridor","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus · arxiv","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"uz","genre":"Reklama","date":"","url":"https://beeline.uz/uz/events/actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B2","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 2-gap","ref":"3.3-§, 3.9-jadval","note":"Xizmatga ulanish tavsiyasi ikki xil boshqaruv orqali berilgan. Inglizcha misolda operator nomi vositasiz to‘ldiruvchi vazifasida kelgan.","id":"B2-UZ","source":"BU","original":"Beelinega ulaning!","form":"Buyruq","meaning":"Harakat","focus":"Beelinega","role":"Vositali to‘ldiruvchi","verb":"ulaning","subject":"Yashirin (siz)","span":"Gap","analysis":"Operator nomi jo‘nalish kelishigida kelgan.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"en","genre":"Reklama","date":"","url":"https://beeline.uz/en/events/archived-actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B2","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 2-gap","ref":"3.3-§, 3.9-jadval","note":"Xizmatga ulanish tavsiyasi ikki xil boshqaruv orqali berilgan. Inglizcha misolda operator nomi vositasiz to‘ldiruvchi vazifasida kelgan.","id":"B2-EN","source":"BE","original":"Join Beeline!","form":"Buyruq","meaning":"Harakat","focus":"Beeline","role":"Vositasiz to‘ldiruvchi","verb":"Join","subject":"Ifodalanmagan (you)","span":"Gap","analysis":"Join fe’li operator nomini predlogsiz boshqargan.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus · arxiv","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"uz","genre":"Reklama","date":"","url":"https://beeline.uz/uz/events/actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B3","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 3-gap","ref":"3.3-§, 3.9-jadval va 9-bet","note":"Da’vatlar qatorini bonus haqidagi gap yakunlaydi. O‘zbekcha ega bo‘lmoq va inglizcha get bir xil mazmunni turlicha boshqaruv orqali ifodalagan.","id":"B3-UZ","source":"BU","original":"3 oy davomida 5 GB dan bonusga ega bo’ling!","form":"Buyruq","meaning":"Manfaat","focus":"bonusga","role":"Vositali to‘ldiruvchi","verb":"ega bo’ling","subject":"Yashirin (siz)","span":"Gap","analysis":"Ega bo‘lmoq qo‘shma fe’li bonus nomini jo‘nalish kelishigida boshqargan.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"en","genre":"Reklama","date":"","url":"https://beeline.uz/en/events/archived-actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B3","group":"Beeline","type":"Ikki til varianti","position":"Kirishdagi 3-gap","ref":"3.3-§, 3.9-jadval va 9-bet","note":"Da’vatlar qatorini bonus haqidagi gap yakunlaydi. O‘zbekcha ega bo‘lmoq va inglizcha get bir xil mazmunni turlicha boshqaruv orqali ifodalagan.","id":"B3-EN","source":"BE","original":"Get a bonus of 5 GB for 3 months!","form":"Buyruq","meaning":"Manfaat","focus":"a bonus of 5 GB","role":"Vositasiz to‘ldiruvchi","verb":"Get","subject":"Ifodalanmagan (you)","span":"Gap","analysis":"Bonus miqdorini bildirgan birikma to‘ldiruvchi tarkibiga kiradi.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Smartfon xaridi uchun bonus · arxiv","base":true,"tags":"Parallelizm"},{"publisher":"Beeline Uzbekistan","lang":"uz","genre":"Reklama","date":"","url":"https://beeline.uz/uz/events/actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B4","group":"Beeline","type":"Ikki til varianti","position":"Shartlar ro‘yxatidan oldin","ref":"3.3-§, 9-bet","note":"B3 dagi mustaqil da’vat bilan qiyoslang. Bonus olish bu o‘rinda ro‘yxatdagi amallar nima maqsadda bajarilishini bildiradi.","id":"B4-UZ","source":"BU","original":"Bonusga ega bo’lish uchun","form":"Tobe qurilma","meaning":"Maqsad","focus":"Bonusga ega bo’lish uchun","role":"Maqsad holi","verb":"ega bo’lish","subject":"Alohida ifodalanmagan","span":"Gapdan parcha","analysis":"Harakat nomi uchun ko‘makchisi bilan birikkan. Tahlilga butun maqsad holi olindi.","address":"Mijoz","occ":0,"subjectType":"Tobe fe’l guruhi","sourceTitle":"Smartfon xaridi uchun bonus","base":true,"tags":"Maqsad ifodasi"},{"publisher":"Beeline Uzbekistan","lang":"en","genre":"Reklama","date":"","url":"https://beeline.uz/en/events/archived-actions/bonus-za-smartphone","accessed":"2026-12-19","pid":"B4","group":"Beeline","type":"Ikki til varianti","position":"Shartlar ro‘yxatidan oldin","ref":"3.3-§, 9-bet","note":"B3 dagi mustaqil da’vat bilan qiyoslang. Bonus olish bu o‘rinda ro‘yxatdagi amallar nima maqsadda bajarilishini bildiradi.","id":"B4-EN","source":"BE","original":"To receive the bonus","form":"Tobe qurilma","meaning":"Maqsad","focus":"To receive the bonus","role":"Maqsad holi","verb":"To receive","subject":"Alohida ifodalanmagan","span":"Gapdan parcha","analysis":"Maqsadni infinitivli birikma bildiradi. Shu birikma ichida bonus nomi to‘ldiruvchi vazifasida kelgan.","address":"Mijoz","occ":0,"subjectType":"Tobe fe’l guruhi","sourceTitle":"Smartfon xaridi uchun bonus · arxiv","base":true,"tags":"Maqsad ifodasi"},{"publisher":"Click","lang":"uz","genre":"Yo‘riqnoma","date":"","url":"https://click.uz/uz/faq","accessed":"2026-12-19","pid":"F1","group":"Click yo‘riqnomasi","type":"Ikki til varianti","position":"Tilni tanlash","ref":"3.3-§, 3.10-jadval","note":"Ikkala gap foydalanuvchiga navbatdagi amalni ko‘rsatadi. Keyingi F2 juftligi ushbu ko‘rsatmadan so‘ng kelgan gaplarni qamrab oladi.","id":"F1-UZ","source":"FU","original":"Tilni tanlang.","form":"Buyruq","meaning":"Harakat","focus":"Tilni","role":"Vositasiz to‘ldiruvchi","verb":"tanlang","subject":"Yashirin (siz)","span":"Gap","analysis":"Tanlash obyekti tushum kelishigi bilan belgilangan.","address":"Foydalanuvchi","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Telegram botiga ulanish · 5-savol","base":true,"tags":"Gaplararo aloqa"},{"publisher":"Click","lang":"en","genre":"Yo‘riqnoma","date":"","url":"https://click.uz/en/faq","accessed":"2026-12-19","pid":"F1","group":"Click yo‘riqnomasi","type":"Ikki til varianti","position":"Tilni tanlash","ref":"3.3-§, 3.10-jadval","note":"Ikkala gap foydalanuvchiga navbatdagi amalni ko‘rsatadi. Keyingi F2 juftligi ushbu ko‘rsatmadan so‘ng kelgan gaplarni qamrab oladi.","id":"F1-EN","source":"FE","original":"Select language.","form":"Buyruq","meaning":"Harakat","focus":"language","role":"Vositasiz to‘ldiruvchi","verb":"Select","subject":"Ifodalanmagan (you)","span":"Gap","analysis":"Tanlash obyektini bildirgan ot manbada artiklsiz kelgan.","address":"Foydalanuvchi","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Telegram botiga ulanish · 5-savol","base":true,"tags":"Gaplararo aloqa"},{"publisher":"Click","lang":"uz","genre":"Yo‘riqnoma","date":"","url":"https://click.uz/uz/faq","accessed":"2026-12-19","pid":"F2","group":"Click yo‘riqnomasi","type":"Ikki til varianti","position":"Til tanlangach, botning javobi","ref":"3.3-§, 3.10-jadval","note":"F1 dan F2 ga o‘tishda buyruq o‘rnini darak egallagan. C4 da darak qismi mijozga qaytadigan mablag‘ni bildiradi. Bu yerda esa tizimning keyingi harakati bayon qilingan.","id":"F2-UZ","source":"FU","original":"Undan so'ng bot telefon raqamingizni kontakt tarzda yoki qo'lda kiritishni so'raydi.","form":"Darak","meaning":"Tizim javobi","focus":"bot","role":"Ega","verb":"so'raydi","subject":"bot","span":"Gap","analysis":"Undan so‘ng birikmasi xabarni oldingi ko‘rsatma bilan bog‘laydi.","address":"Foydalanuvchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Telegram botiga ulanish · 5-savol","base":true,"tags":"Gaplararo aloqa"},{"publisher":"Click","lang":"en","genre":"Yo‘riqnoma","date":"","url":"https://click.uz/en/faq","accessed":"2026-12-19","pid":"F2","group":"Click yo‘riqnomasi","type":"Ikki til varianti","position":"Til tanlangach, botning javobi","ref":"3.3-§, 3.10-jadval","note":"F1 dan F2 ga o‘tishda buyruq o‘rnini darak egallagan. C4 da darak qismi mijozga qaytadigan mablag‘ni bildiradi. Bu yerda esa tizimning keyingi harakati bayon qilingan.","id":"F2-EN","source":"FE","original":"After that the bot will ask to send him a phone number as a contact or to enter it manually.","form":"Darak","meaning":"Tizim javobi","focus":"the bot","role":"Ega","verb":"will ask","subject":"the bot","span":"Gap","analysis":"After that oldingi harakatga ishora qiladi. Asl matndagi him shakli saqlandi.","address":"Foydalanuvchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Telegram botiga ulanish · 5-savol","base":true,"tags":"Gaplararo aloqa"},{"publisher":"SQB · JOYDA","lang":"uz","genre":"Reklama","date":"2024-11-11","url":"https://sqb.uz/en/press-center/ads-uz/joyda-mobil-ilovasida-keshbek-xarajatlaringizning-bir-qismini-qaytaramiz/","accessed":"2026-12-19","pid":"M1","group":"JOYDA va NatWest","type":"Mustaqil takliflar","position":"Taklif sarlavhasi","ref":"3.3-§, 3.3-rasm, 8–9-betlar","note":"O‘zbekcha sarlavhada bank o‘z nomidan so‘zlaydi. Inglizcha sarlavhaning darak qismida mablag‘ni oluvchi ega bo‘lib kelgan. Muassasalar ham, taklif shartlari ham boshqa-boshqa.","id":"M1-UZ","source":"JU","original":"JOYDA mobil ilovasida keshbek — xarajatlaringizning bir qismini qaytaramiz!","form":"Darak","meaning":"Manfaat","focus":"xarajatlaringizning bir qismini","role":"Vositasiz to‘ldiruvchi","verb":"qaytaramiz","subject":"Yashirin (biz)","span":"Sarlavha","analysis":"Bankka ishora kesimning birinchi shaxs ko‘plik ko‘rsatkichi orqali berilgan. Undov belgisi saqlangan.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Mobil ilovada keshbek","base":true,"tags":"Sarlavha va izoh"},{"publisher":"NatWest","lang":"en","genre":"Reklama","date":"","url":"https://www.natwest.com/current-accounts/switch-your-banking-to-natwest.html","accessed":"2026-12-19","pid":"M1","group":"JOYDA va NatWest","type":"Mustaqil takliflar","position":"Taklif sarlavhasi","ref":"3.3-§, 3.3-rasm, 8–9-betlar","note":"O‘zbekcha sarlavhada bank o‘z nomidan so‘zlaydi. Inglizcha sarlavhaning darak qismida mablag‘ni oluvchi ega bo‘lib kelgan. Muassasalar ham, taklif shartlari ham boshqa-boshqa.","id":"M1-EN","source":"NE","original":"Switch to us and you could get £200","form":"Buyruq + darak","meaning":"Manfaat","focus":"you","role":"Ega","verb":"could get","subject":"you","span":"Sarlavha · ikkinchi qism tahlili","analysis":"Birinchi qismda ega ochiq ifodalanmagan. Ikkinchi qismdagi you olmoshi mijozga ishora qiladi.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Hisobni ko‘chirish taklifi","base":true,"tags":"Sarlavha va izoh"},{"publisher":"SQB · JOYDA","lang":"uz","genre":"Reklama","date":"2024-11-11","url":"https://sqb.uz/en/press-center/ads-uz/joyda-mobil-ilovasida-keshbek-xarajatlaringizning-bir-qismini-qaytaramiz/","accessed":"2026-12-19","pid":"M2","group":"JOYDA va NatWest","type":"Mustaqil takliflar","position":"To‘lov haqidagi izoh","ref":"3.3-§, 3.3-rasm, 8–9-betlar","note":"Sarlavhadan izohga o‘tilganda JOYDA matnida ega avval bankni, so‘ng mijozni anglatadi. NatWest matnida buning aksi kuzatiladi. Bu kuzatuv ayni ikki e’longa tegishli.","id":"M2-UZ","source":"JU","original":"Ilova orqali xizmatlar uchun toʻlov amalga oshirganingizda, toʻlov summasining 0,5 % miqdorida keshbek olasiz.","form":"Darak","meaning":"Manfaat","focus":"toʻlov summasining 0,5 % miqdorida keshbek","role":"Vositasiz to‘ldiruvchi","verb":"olasiz","subject":"Yashirin (siz)","span":"Gap · bosh gap tahlili","analysis":"Bosh gapda oluvchiga ikkinchi shaxs shakli ishora qiladi. Miqdor to‘ldiruvchi tarkibida aniqlashtirilgan.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"Mobil ilovada keshbek","base":true,"tags":"Sarlavha va izoh"},{"publisher":"NatWest","lang":"en","genre":"Reklama","date":"","url":"https://www.natwest.com/current-accounts/switch-your-banking-to-natwest.html","accessed":"2026-12-19","pid":"M2","group":"JOYDA va NatWest","type":"Mustaqil takliflar","position":"To‘lov haqidagi izoh","ref":"3.3-§, 3.3-rasm, 8–9-betlar","note":"Sarlavhadan izohga o‘tilganda JOYDA matnida ega avval bankni, so‘ng mijozni anglatadi. NatWest matnida buning aksi kuzatiladi. Bu kuzatuv ayni ikki e’longa tegishli.","id":"M2-EN","source":"NE","original":"When you've met these conditions, we'll pay £200 into your eligible account within 30 days.","form":"Darak","meaning":"Manfaat","focus":"we","role":"Ega","verb":"'ll pay","subject":"we","span":"Gap · bosh gap tahlili","analysis":"When bilan boshlangan ergash gap to‘lov muddatining boshlanishini bildiradi. Bosh gapda we olmoshi bankka ishora qiladi.","address":"Mijoz","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"Hisobni ko‘chirish taklifi","base":true,"tags":"Sarlavha va izoh"},{"publisher":"UZCARD","lang":"uz","genre":"Reklama","date":"","url":"https://api.uzcard.uz/uz/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U1","group":"UZCARD","type":"Ikki til varianti","position":"Chegirma haqidagi xabar","ref":"3.3-§, 9-bet · shu manbadan qo‘shimcha parcha","note":"Har ikki matnda chegirma oluvchilar gapning oldingi qismida nomlangan. Ajratilgan to‘ldiruvchi o‘zbekchada kesimdan oldin, inglizchada fe’ldan keyin kelgan.","id":"U1-UZ","source":"UU","original":"610 soʻm chegirma oladilar.","form":"Darak","meaning":"Manfaat","focus":"610 soʻm chegirma","role":"Vositasiz to‘ldiruvchi","verb":"oladilar","subject":"UZCARD kartalari foydalanuvchilari","span":"Gapdan parcha","analysis":"Miqdor chegirma nomidan oldin kelgan. Ega parchaning oldingi qismida berilgan.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Miqdor ifodasi"},{"publisher":"UZCARD","lang":"en","genre":"Reklama","date":"","url":"https://api.uzcard.uz/en/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U1","group":"UZCARD","type":"Ikki til varianti","position":"Chegirma haqidagi xabar","ref":"3.3-§, 9-bet · shu manbadan qo‘shimcha parcha","note":"Har ikki matnda chegirma oluvchilar gapning oldingi qismida nomlangan. Ajratilgan to‘ldiruvchi o‘zbekchada kesimdan oldin, inglizchada fe’ldan keyin kelgan.","id":"U1-EN","source":"UE","original":"will receive a discount of 610 soum","form":"Darak","meaning":"Manfaat","focus":"a discount of 610 soum","role":"Vositasiz to‘ldiruvchi","verb":"will receive","subject":"UZCARD users","span":"Gapdan parcha","analysis":"Miqdor otga of predlogi orqali bog‘langan. Ega keltirilgan parchadan oldin kelgan.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Miqdor ifodasi"},{"publisher":"UZCARD","lang":"uz","genre":"Reklama","date":"","url":"https://api.uzcard.uz/uz/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U2","group":"UZCARD","type":"Ikki til varianti","position":"Tavsiyaning sharti","ref":"3.3-§, 4-bet","note":"O‘zbekcha gapda karta nomi ega vazifasida, shaxs esa sizda shaklida berilgan. Inglizcha ergash gapda shaxsning o‘zi ega vazifasida kelgan.","id":"U2-UZ","source":"UU","original":"Agar sizda hali NFC qoʻllab-quvvatlovchi UZCARD kartalari boʻlmasa,","form":"Tobe qurilma","meaning":"Shart","focus":"NFC qoʻllab-quvvatlovchi UZCARD kartalari","role":"Ega","verb":"boʻlmasa","subject":"NFC qoʻllab-quvvatlovchi UZCARD kartalari","span":"Shart ergash gap","analysis":"Agar bog‘lovchisi va kesimdagi shart mayli U3 dagi da’vat kimga tegishli ekanini ko‘rsatadi.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Shart munosabati"},{"publisher":"UZCARD","lang":"en","genre":"Reklama","date":"","url":"https://api.uzcard.uz/en/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U2","group":"UZCARD","type":"Ikki til varianti","position":"Tavsiyaning sharti","ref":"3.3-§, 4-bet","note":"O‘zbekcha gapda karta nomi ega vazifasida, shaxs esa sizda shaklida berilgan. Inglizcha ergash gapda shaxsning o‘zi ega vazifasida kelgan.","id":"U2-EN","source":"UE","original":"If you don’t have an NFC-enabled UZCARD yet,","form":"Tobe qurilma","meaning":"Shart","focus":"you","role":"Ega","verb":"don’t have","subject":"you","span":"Shart ergash gap","analysis":"If bog‘lovchisi shartni bosh gapga bog‘laydi. Karta nomi have fe’lining to‘ldiruvchisi bo‘lib kelgan.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalangan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Shart munosabati"},{"publisher":"UZCARD","lang":"uz","genre":"Reklama","date":"","url":"https://api.uzcard.uz/uz/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U3","group":"UZCARD","type":"Ikki til varianti","position":"Buyurtma berishga da’vat","ref":"3.3-§, 4-bet","note":"U2 va U3 bir jumlaning qismlari. O‘zbekcha bosh gapda buyurtma berish kesim orqali, inglizchasida esa make sure ga tobe infinitiv orqali ifodalangan. Har ikkala hol paytni bildiradi.","id":"U3-UZ","source":"UU","original":"O’zbekistondagi barcha bank bo‘limlarida hoziroq buyurtma bering.","form":"Buyruq","meaning":"Harakat","focus":"hoziroq","role":"Payt holi","verb":"buyurtma bering","subject":"Yashirin (siz)","span":"Bosh gap","analysis":"Payt holi buyurtma bering kesimidan oldin kelgan.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Shart munosabati"},{"publisher":"UZCARD","lang":"en","genre":"Reklama","date":"","url":"https://api.uzcard.uz/en/news/discount_on_travel_with_uzcard/","accessed":"2026-12-19","pid":"U3","group":"UZCARD","type":"Ikki til varianti","position":"Buyurtma berishga da’vat","ref":"3.3-§, 4-bet","note":"U2 va U3 bir jumlaning qismlari. O‘zbekcha bosh gapda buyurtma berish kesim orqali, inglizchasida esa make sure ga tobe infinitiv orqali ifodalangan. Har ikkala hol paytni bildiradi.","id":"U3-EN","source":"UE","original":"make sure to order one right now.","form":"Buyruq","meaning":"Harakat","focus":"right now","role":"Payt holi","verb":"make sure","subject":"Ifodalanmagan (you)","span":"Bosh gap","analysis":"Payt holi buyurtma berishni bildirgan to order one birikmasidan keyin kelgan.","address":"Yo‘lovchi","occ":0,"subjectType":"Ochiq ifodalanmagan","sourceTitle":"«Manzillar yaqinroq» aksiyasi","base":true,"tags":"Shart munosabati"}],"author":"Mo'minova Muhayyo"}</script>
+<script>
+const shell=document.documentElement.cloneNode(true);
+'use strict';
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),seed=JSON.parse($('seed').textContent);
+let db=seed.rows,view='browse',chosen='',found=[],page=1,editing='',dirty=false,touched=false;
+const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const fmtDate=t=>t?t.split('-').reverse().join('.'):'';
+const norm=t=>String(t).toLowerCase().normalize('NFC').replace(/[‘’ʼʻ\x60´'ʹ]/g,"'").replace(/\s+/g,' ').trim();
+const uniq=a=>[...new Set(a)], num=(arr,k)=>uniq(arr.map(r=>r[k])).length;
+const keys={role:'Sintaktik vazifa',form:'Grammatik shakl',genre:'Manba turi',group:'Qiyos guruhi',meaning:'Mazmun',type:'Qiyos asosi',subjectType:'Eganing ifodasi',tags:'Sintaktik hodisa',address:'Adresat',span:'Parcha turi'};
+const opts=(arr,first)=>'<option value="">'+esc(first)+'</option>'+uniq(arr.filter(Boolean)).map(t=>'<option>'+esc(t)+'</option>').join('');
+$('extraFilters').innerHTML=Object.keys(keys).slice(2).map(k=>'<label>'+keys[k]+'<select id="'+k+'"></select></label>').join('');
+const filters=['lang',...Object.keys(keys)];
+function groupRows(a){let m=new Map();for(let x of a){if(!m.has(x.pid))m.set(x.pid,[]);m.get(x.pid).push(x)}return [...m.values()]}
+const pairs=a=>groupRows(a).filter(g=>g.length===2).length;
+const sources=a=>uniq(a.map(r=>r.url||r.sourceTitle+'|'+r.publisher+'|'+r.lang)).length;
+const countLang=(a,k)=>a.filter(r=>r.lang===k).length;
+const summary=a=>a.length+' ta parcha · O‘zbekcha '+countLang(a,'uz')+' / Inglizcha '+countLang(a,'en');
+function rebuild(){
+ $('overview').textContent=sources(db)+' ta manba sahifasi   ·   '+pairs(db)+' ta qiyosiy juftlik   ·   '+db.length+' ta parcha';
+ $('passportCounts').textContent=$('overview').textContent;
+ for(let k in keys){let v=$(k).value;$(k).innerHTML=opts(db.map(x=>x[k]),k==='role'?'Barcha vazifalar':k==='form'?'Barcha shakllar':'Barchasi');if(db.some(x=>x[k]===v))$(k).value=v}
+}
+function card(r){
+ let index=-1,start=0;
+ if(r.focus)for(let n=0;n<=r.occ;n++){index=r.original.indexOf(r.focus,start);if(index===-1)break;start=index+r.focus.length}
+ const hit=index<0?esc(r.original):esc(r.original.slice(0,index))+'<mark>'+esc(r.focus)+'</mark>'+esc(r.original.slice(start));
+ const props=[['Sintaktik vazifa',r.role],[(r.pid==='B4'?'Tayanch shakl':'Kesim'),r.verb],['Ega',r.subject],['Adresat',r.address]];
+ let link=r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Asl manba ↗</a>':'';
+ return '<div class="side '+r.lang+'"><div class="meta"><div class="inline"><span class="lang">'+r.lang.toUpperCase()+'</span><strong>'+esc(r.publisher)+'</strong></div><span>'+esc([r.genre,r.span].filter(Boolean).join(' · '))+'</span></div>'+
+ '<blockquote lang="'+r.lang+'">'+hit+'</blockquote><div class="pills">'+[r.form,r.meaning,r.tags].filter(Boolean).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div><dl>'+
+ props.map(o=>'<dt>'+o[0]+'</dt><dd>'+esc(o[1]||'Belgilanmagan')+'</dd>').join('')+'</dl>'+(r.analysis?'<p>'+esc(r.analysis)+'</p>':'')+
+ '<div class="ref"><span>'+esc([r.id,r.sourceTitle,fmtDate(r.date)].filter(Boolean).join(' · '))+'</span>'+link+'</div>'+(r.accessed?'<div class="small">Murojaat sanasi '+fmtDate(r.accessed)+'</div>':'')+'</div>';
+}
+function pairBlock(g){let r=g[0],single=g.length<2;
+ let action=single&&r.type!=='Yakka misol'?'<button class="smallBtn" data-show="'+r.pid+'">Juftlikni ochish</button>':'';
+ if(!r.base)action+=' <button class="smallBtn" data-edit="'+r.pid+'">Tahrirlash</button>';
+ return '<article class="match"><div class="title"><div><div class="eyebrow">'+r.pid+' &nbsp; / &nbsp; '+esc(r.group)+'</div><h2>'+esc(r.position||r.type)+'</h2></div><div class="subtle">'+esc([r.type,r.ref].filter(Boolean).join(' · '))+' '+action+'</div></div><div class="cols '+(single?'solo':'')+'">'+g.map(card).join('')+'</div>'+(!single&&r.note?'<div class="observe"><b>Qiyos</b>'+esc(r.note)+'</div>':'')+'</article>'
+}
+function chart(k,heading){
+ let cats=uniq(found.map(x=>x[k]||'Belgilanmagan'));
+ let totals=['uz','en'].map(l=>countLang(found,l));
+ let out='<div class="chart box"><h3>'+heading+'</h3>';
+ for(let cat of cats){
+  let a=found.filter(x=>(x[k]||'Belgilanmagan')===cat);
+  out+='<div class="statsRow"><div>'+esc(cat)+'</div><div>';
+  ['uz','en'].forEach((lang,j)=>{
+   let n=countLang(a,lang),d=totals[j],p=d?100*n/d:0;
+   out+='<div class="statLine '+(j?'eng':'')+'"><b>'+lang.toUpperCase()+'</b><div class="track"><div class="fill" style="width:'+p+'%"></div></div><span>'+(d?n+' · '+p.toFixed(1).replace('.',',')+'%':'—')+'</span></div>'});
+  out+='</div></div>'
+ }
+ return out+'</div>';
+}
+function stats(){
+ let n=pairs(found);
+ return '<div class="totals">'+[[found.length,'Parchalar'],[n,'To‘liq juftliklar'],[sources(found),'Manba sahifalari'],[found.length-2*n,'Juftisiz ko‘ringan parchalar']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+ '<p class="caution">Har bir foiz shu tilda tanlangan parchalar soniga nisbatan hisoblanadi. Chiziqcha shu tildan namuna yo‘qligini bildiradi. Sonlar tanlanma tarkibini ko‘rsatadi. Ulardan butun tilga xos chastota haqida xulosa chiqarib bo‘lmaydi.</p><div class="charts">'+chart('role','Sintaktik vazifa')+chart('form','Grammatik shakl')+chart('meaning','Mazmun')+chart('subjectType','Eganing ifodasi')+chart('genre','Manba turi')+chart('tags','Sintaktik hodisa')+'</div>';
+}
+function render(){
+ let q=norm($('q').value),active=filters.filter(k=>$(k).value);
+ let scope=chosen.split(' ');
+ found=db.filter(r=>(!chosen||scope.includes(r.pid))&&active.every(k=>r[k]===$(k).value)&&(!q||norm(r.original).includes(q)||norm(r.pid)===q||norm(r.id)===q));
+ $('status').textContent=summary(found);
+ $('chips').textContent=active.map(k=>$(k).options[$(k).selectedIndex].text).concat(chosen?[chosen.split(' ').join(' · ')]:[]).join('  /  ');
+ $('empty').hidden=found.length>0;
+ $('fastCSV').disabled=$('csv').disabled=!found.length;
+ $('saveHint').textContent='HTML va JSON fayllarida '+db.length+' ta, CSV jadvalida '+found.length+' ta parcha bo‘ladi.';
+ all('[data-code]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.code===chosen)));
+ let groups=groupRows(found);
+ $('stats').hidden=view!=='stats';$('browse').hidden=view!=='browse';
+ if(view==='stats')$('stats').innerHTML=found.length?stats():'';
+ if(view==='browse')$('browse').innerHTML=groups.slice(0,20*page).map(pairBlock).join('')+(groups.length>20*page?'<button data-more="1">Yana ko‘rsatish</button>':'');
+}
+function cancelDraft(){
+ if(touched&&!confirm('Kiritilgan o‘zgarishlardan voz kechasizmi?'))return false;
+ touched=false;return true;
+}
+function change(v){
+ if(view==='editor'&&v!=='editor'&&!cancelDraft())return;
+ if(v==='editor'&&view!=='editor')fillEditor('');
+ view=v;
+ $('editor').hidden=v!=='editor';$('analysis').hidden=v==='editor';$('print').disabled=v==='editor';
+ all('.tabs [data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===v)));
+ if(v!=='editor')render()
+}
+function clear(c=''){$('query').reset();for(let k of filters)$(k).value='';$('q').value='';$('moreFilters').open=false;chosen=c;page=1;render()}
+$('query').onsubmit=e=>e.preventDefault();
+$('query').oninput=()=>{chosen='';page=1;render()};
+$('query').onchange=$('query').oninput;
+$('clear').onclick=()=>clear();
+all('[data-code]').forEach(b=>b.onclick=()=>clear(chosen===b.dataset.code?'':b.dataset.code));
+all('[data-page]').forEach(b=>b.onclick=()=>change(b.dataset.page));
+$('browse').onclick=e=>{
+ let d=e.target.dataset;
+ if(d.show){clear(d.show);$('resultLine').scrollIntoView()}
+ if(d.more){page++;render()}
+ if(d.edit){change('editor');fillEditor(d.edit);$('editor').scrollIntoView()}
+};
+$('printPassport').onclick=()=>window.print();
+function closePanels(){for(let [id,b] of [['passport','passportToggle'],['guide','guideToggle'],['saveBox','saveToggle']]){$(id).hidden=true;$(b).setAttribute('aria-expanded','false')}}
+for(let [id,b] of [['passport','passportToggle'],['guide','guideToggle'],['saveBox','saveToggle']])$(b).onclick=()=>{let open=$(id).hidden;closePanels();if(open){$(id).hidden=false;$(b).setAttribute('aria-expanded','true')}};
+all('[data-close]').forEach(b=>b.onclick=closePanels);
+const hints={role:['Ega','Kesim','Vositasiz to‘ldiruvchi','Vositali to‘ldiruvchi','Aniqlovchi','Payt holi','Maqsad holi','Vosita holi','O‘rin holi','Ravish holi','Sabab holi','Shart holi','Gap bo‘lagi sifatida ajratilmaydi'],span:['Gap','Sarlavha','So‘z birikmasi','Ro‘yxat bandi','Gapdan parcha','Bosh gap','Ergash gap','Alohida segment'],form:['Buyruq','Darak','So‘roq','Buyruq + darak','Tobe qurilma','Nopredikativ birlik'],meaning:['Harakat','Manfaat','Shart','Maqsad','Tizim javobi','Baho','Ma’lumot','Savol'],subjectType:['Ochiq ifodalangan','Ochiq ifodalanmagan','Tobe fe’l guruhi','Egasiz gap','Tatbiq etilmaydi'],tags:['Ellipsis','Parallelizm','Takror','Parsellatsiya','Segmentatsiya','Qarshilantirish','So‘roq va javob','Inversiya','Teng bog‘lanish','Tobe bog‘lanish','Gaplararo aloqa','Shart munosabati','Maqsad ifodasi']};
+const fields={original:'Asl matn',focus:'Ajratiladigan bo‘lak',occ:'Bo‘lakning nechanchi uchrashi',role:'Sintaktik vazifa',verb:'Kesim yoki tayanch shakl',subject:'Ega',address:'Adresat',subjectType:'Eganing ifodasi',form:'Grammatik shakl',meaning:'Mazmun',span:'Parcha turi',tags:'Sintaktik hodisa',analysis:'Sintaktik izoh',publisher:'Tashkilot yoki muallif',genre:'Manba turi',url:'Manba havolasi',date:'E’lon sanasi',accessed:'Murojaat sanasi',sourceTitle:'Manba sarlavhasi yoki tavsifi'};
+function input(lang,k){
+ let a=' id="'+lang+'_'+k+'" ',req=['publisher','url','original','focus','genre'].includes(k);
+ if(req)a+='required ';
+ let control;
+ if(k==='analysis'||k==='original')control='<textarea rows="2" '+a+'></textarea>';
+ else if(k==='genre')control='<select '+a+'>'+opts(['Reklama','Yo‘riqnoma','Qoidalar','Axborot xabari','Matbuot xabari','Boshqa'],'Turni tanlang')+'</select>';
+ else if(k==='occ')control='<input type="number" min="1" step="1" required value="1" '+a+'>';
+ else if(k==='subjectType')control='<select '+a+'>'+opts(hints[k],'Belgilanmagan')+'</select>';
+ else control='<input '+a+' type="'+(k==='url'?'url':k==='date'||k==='accessed'?'date':'text')+'" '+(hints[k]?'list="opt'+k+'" ':'')+(k==='url'?'placeholder="https://…"':k==='focus'?'placeholder="Matndan aynan ko‘chiring"':'')+'>';
+ return '<label class="'+(['original','analysis','url','sourceTitle'].includes(k)?'wide':'')+'">'+fields[k]+(req?' *':'')+control+'</label>';
+}
+const today=()=>{let now=new Date();return new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function fillEditor(pid){
+ editing=pid;touched=false;$('entry').reset();$('error').textContent='';
+ let existing=db.filter(x=>x.pid===pid),first=existing[0];
+ $('inputs').innerHTML=Object.keys(hints).map(k=>'<datalist id="opt'+k+'">'+uniq(hints[k].concat(db.map(x=>x[k]))).filter(Boolean).map(v=>'<option value="'+esc(v)+'"></option>').join('')+'</datalist>').join('')+['uz','en'].map(lang=>'<fieldset id="side_'+lang+'"><legend>'+(lang==='uz'?'O‘zbekcha':'Inglizcha')+'</legend><div class="twocol">'+['original','focus','role','form','meaning','publisher','genre','url'].map(k=>input(lang,k)).join('')+'</div><details><summary>Ega, adresat va batafsil tahlil</summary><div class="twocol">'+['verb','subject','subjectType','address','span','tags','occ','date','accessed','sourceTitle','analysis'].map(k=>input(lang,k)).join('')+'</div></details></fieldset>').join('');
+ $('mode').value=first?(existing.length>1?'both':first.lang):'uz';
+ $('editTitle').textContent=first?pid+' yozuvini tahrirlash':'Yangi misol';
+ $('submitEntry').textContent=first?'O‘zgarishlarni qo‘llash':'Korpusga qo‘shish';
+ $('remove').hidden=!first;$('collection').value=first?first.group:'';$('place').value=first?first.position:'';
+ $('comment').value=first?first.note:'';
+ if(first&&existing.length===2)$('kind').value=first.type;
+ for(let code of ['uz','en'])$(code+'_accessed').value=today();
+ for(let r of existing)for(let k in fields)$(r.lang+'_'+k).value=k==='occ'?r.occ+1:r[k]||'';
+ setMode()
+}
+function setMode(){
+ let m=$('mode').value;
+ for(let code of ['uz','en'])$('side_'+code).hidden=$('side_'+code).disabled=!(m==='both'||m===code);
+ $('pairKind').hidden=$('compare').hidden=m!=='both';
+}
+$('mode').onchange=setMode;
+$('entry').oninput=()=>{touched=true;$('error').textContent=''};
+$('entry').addEventListener('invalid',e=>{let parent=e.target.closest('details');if(parent)parent.open=true},true);
+function fail(el,t){
+ $('error').textContent=t;
+ let f=$(el);let det=f.closest('details');if(det)det.open=true;f.focus();return false;
+}
+function afterEdit(pid,text){
+ touched=false;dirty=true;closePanels();rebuild();change('browse');clear(pid);
+ $('notice').hidden=false;$('msg').textContent=text+' Davom ettirish uchun yangi nusxani yuklab oling.';$('notice').scrollIntoView();
+}
+$('entry').onsubmit=e=>{
+ e.preventDefault();let m=$('mode').value,k=1;
+ if(!$('collection').value.trim())return fail('collection','Taklif nomini kiriting.');
+ while(db.some(r=>r.pid==='X'+k))k++;
+ let pid=editing||'X'+k,arr=[];
+ for(let lang of (m==='both'?['uz','en']:[m])){
+ let r={pid,id:pid+'-'+lang.toUpperCase(),lang,base:false,group:$('collection').value.trim(),position:$('place').value.trim(),type:m==='both'?$('kind').value:'Yakka misol',note:m==='both'?$('comment').value.trim():'',ref:'Kiritilgan misol'};
+ for(let key in fields)r[key]=$(lang+'_'+key).value.trim();
+ for(let key of ['original','focus','publisher','url'])if(!r[key])return fail(lang+'_'+key,fields[key]+' maydonini to‘ldiring.');
+ try{let u=new URL(r.url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw 0;r.url=u.href}catch(_){return fail(lang+'_url','Manbaning to‘liq http yoki https havolasini kiriting.')}
+ r.source=r.url;r.occ=Number(r.occ)-1;
+ let i=0,pos=0;do{pos=r.original.indexOf(r.focus,pos);if(pos<0)return fail(lang+(i===0?'_focus':'_occ'),i===0?'Ajratiladigan bo‘lakni asl matndan imlosini o‘zgartirmay ko‘chiring.':'Bu bo‘lak matnda shuncha marta uchramagan.');pos+=r.focus.length;i++}while(i<=r.occ);
+ if(db.some(x=>x.pid!==pid&&x.lang===lang&&norm(r.original)===norm(x.original)&&x.url===r.url))return fail(lang+'_original','Shu manbadagi parcha oldin kiritilgan. Uni topib, tahrirlang.');
+ arr.push(r)
+ }
+ if(editing&&db.some(x=>x.pid===pid&&!arr.some(n=>n.id===x.id))&&!confirm('Avvalgi tillardan biri ushbu yozuvdan chiqariladi. Davom etasizmi?'))return;
+ db=arr.concat(db.filter(x=>x.pid!==pid));afterEdit(pid,pid+(editing?' yangilandi.':' qo‘shildi.'));
+};
+$('remove').onclick=()=>{if(editing&&confirm(editing+' yozuvini ishchi nusxadan olib tashlaysizmi?')){db=db.filter(r=>r.pid!==editing||r.base);afterEdit('','Yozuv olib tashlandi.')}};
+function saveData(){return {version:seed.version,title:seed.title,author:seed.author,rows:db}}
+function saveFile(s,kind,ext){
+ let a=document.createElement('a');let url=URL.createObjectURL(new Blob([s],{type:kind+';charset=utf-8'}));a.href=url;
+ a.download='Reklama_korpusi_'+today()+'_'+(ext==='csv'?found.length:db.length)+'.'+ext;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function snapshot(){
+ let tmp=shell.cloneNode(true);
+ tmp.querySelector('#seed').textContent=JSON.stringify(saveData()).replace(/</g,'\\u003c');
+ return '<!doctype html>\n'+tmp.outerHTML;
+}
+all('[data-download]').forEach(b=>b.onclick=()=>{
+ if(view==='editor'&&touched){$('error').textContent='Avval misolni korpusga qo‘shing yoki tahrirni yakunlang.';$('error').scrollIntoView();return}
+ saveFile(snapshot(),'text/html','html');dirty=false;$('notice').hidden=false;
+ $('msg').textContent='Yuklash boshlandi. Yangi nusxani «Yuklamalar» papkasidan oching.';
+});
+$('json').onclick=()=>saveFile(JSON.stringify(saveData(),null,2),'application/json','json');
+const csvMap={id:'Birlik kodi',pid:'Qiyos kodi',lang:'Til',original:'Asl matn',focus:'Ajratilgan bo‘lak',occ:'Uchrash tartibi',role:'Sintaktik vazifa',verb:'Kesim yoki tayanch shakl',subject:'Ega',subjectType:'Eganing ifodasi',address:'Adresat',form:'Grammatik shakl',meaning:'Mazmun',tags:'Sintaktik hodisa',span:'Parcha turi',position:'Matndagi o‘rni',analysis:'Tahlil',type:'Qiyos asosi',group:'Qiyos guruhi',note:'Qiyos',genre:'Manba turi',publisher:'Tashkilot',sourceTitle:'Sahifa',url:'Manba havolasi',date:'E’lon sanasi',accessed:'Murojaat sanasi',ref:'Izoh yoki havola'};
+function makeCSV(){
+ let line=arr=>arr.map(v=>{let str=String(v==null?'':v);if(/^\s*[=+@\-]/.test(str))str="'"+str;return '"'+str.replace(/"/g,'""')+'"'}).join(',');
+ return '\uFEFF'+[line(Object.values(csvMap)),...found.map(x=>line(Object.keys(csvMap).map(k=>k==='occ'?x.occ+1:x[k])))].join('\r\n')
+}
+$('fastCSV').onclick=$('csv').onclick=()=>saveFile(makeCSV(),'text/csv','csv');
+$('print').onclick=()=>{let old=page;page=db.length;render();window.print();page=old;render()};
+window.addEventListener('beforeunload',e=>{if(dirty||touched){e.preventDefault();e.returnValue=''}});
+rebuild();render();
+</script></body></html>
